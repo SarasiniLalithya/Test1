@@ -6,6 +6,7 @@ function App() {
   const [formData, setFormData] = useState({
     name: '',
     price: '',
+    precentage:'',
     // TODO (Student): Add missing fields for the state
   });
 
@@ -34,6 +35,7 @@ function App() {
       setFormData({
         name: '',
         price: '',
+        precentage:'',
         // TODO (Student): Clear the missing fields here
       });
     } catch (err) {
@@ -76,7 +78,16 @@ function App() {
             />
           </div>
 
-          {/* TODO (Student): Add input fields for 'description' and 'category' here */}
+          <div className="form-group">
+            <label>Precentage:</label>
+            <input
+              type="number"
+              name="precentage"
+              value={formData.precentage}
+              onChange={handleChange}
+              required
+            />
+          </div>{/* TODO (Student): Add input fields for 'description' and 'category' here */}
 
           <button type="submit" className="btn-primary">Add Item</button>
         </form>
@@ -93,6 +104,7 @@ function App() {
                 <div className="item-details">
                   <h3>{item.name}</h3>
                   <p>Price: ${item.price}</p>
+                  <p>Precentage: %{item.Precentage}</p>
                   {/* TODO (Student): Display 'description' and 'category' here */}
                 </div>
                 <div className="item-actions">
